@@ -306,6 +306,9 @@ universal, the list includes them just in case:
       Manual. You can also find more information on using the relocatable
       toolchain in the :doc:`/sdk-manual/index` manual.
 
+   :term:`Datastore`
+      See the definition in the :term:`BitBake User Manual <bitbake:Datastore>`.
+
    :term:`Extensible Software Development Kit (eSDK)`
       A custom SDK for application developers. This eSDK allows developers to
       incorporate their library and programming changes back into the image to
