@@ -57,7 +57,9 @@ Command: part
 -------------
 
 This command creates a partition on the system and uses the
-following syntax::
+following syntax:
+
+.. code-block:: wks
 
    part [mntpoint]
 
@@ -85,7 +87,9 @@ must also provide one of the ``--ondrive``, ``--ondisk``, or
    be disabled in custom configurations.
 
 Here is an example that uses "/" as the mountpoint. The command uses
-``--ondisk`` to force the partition onto the ``sdb`` disk::
+``--ondisk`` to force the partition onto the ``sdb`` disk:
+
+.. code-block:: wks
 
       part / --source rootfs --ondisk sdb --fstype=ext3 --label platform --align 1024
 
@@ -275,7 +279,7 @@ The ``include`` directive can be used to include a WKS file into another. The
 only argument to this command is the path to the file to include, relative to
 the current file. For example:
 
-.. code-block:: shell
+.. code-block:: wks
 
    include common.wks.inc
 
@@ -298,7 +302,7 @@ variable expansion mechanism:
    :term:`wic` command-line utility, not :term:`BitBake`. However, the syntax to
    reference these variables is the same. For example:
 
-   .. code-block:: text
+   .. code-block:: wks
       :caption: Snippet from ``mkefidisk.wks``
 
       bootloader --ptable gpt --timeout=5 --append="rootfstype=ext4 console=${KERNEL_CONSOLE} console=tty0"
@@ -321,7 +325,7 @@ variable expansion mechanism:
    This means that the :term:`WICVARS` list has no effect anymore: those
    variables are expanded by :term:`BitBake` directly. For example:
 
-   .. code-block:: text
+   .. code-block:: wks
       :caption: Snippet from ``efi-uki-bootdisk.wks.in``
 
       part /boot --source bootimg_efi --sourceparams="loader=${EFI_PROVIDER}" --label boot --active ...
@@ -331,7 +335,7 @@ variable expansion mechanism:
    This also means that ``.wks.in`` files can contain inline Python expressions.
    Here is a made up example:
 
-   .. code-block:: text
+   .. code-block:: wks
 
       part / --source rootfs --fstype=ext4 --label root --align ${@4 * 1024} --size 5G
 

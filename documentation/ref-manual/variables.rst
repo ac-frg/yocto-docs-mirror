@@ -4318,7 +4318,9 @@ system and gives an overview of their function and contents.
 
       You can also specify the target by label, UUID or partition name if multiple
       extra partitions coexist. Let's take the following example. This would be
-      the WKS file for the image currently being built::
+      the WKS file for the image currently being built:
+
+      .. code-block:: wks
 
          part --source extra_partition --fstype=ext4 --label foo
          part --source extra_partition --fstype=ext4 --uuid e7d0824e-cda3-4bed-9f54-9ef5312d105d
@@ -12185,7 +12187,9 @@ system and gives an overview of their function and contents.
       The resulting binary can be flashed using :doc:`WIC </dev-manual/wic>` or
       any other flashing method at the environment offset, overriding any
       existing environment if one is present. Below is an example of a WKS file
-      to flash the binary::
+      to flash the binary:
+
+      .. code-block:: wks
 
          part --source rawcopy --sourceparams="file=u-boot-initial-env-sd.bin" --ondisk sda --no-table --offset 4096k
 
