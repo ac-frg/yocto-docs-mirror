@@ -79,7 +79,8 @@ extensions = [
     'sphinx_copybutton',
     'sphinxcontrib.rsvgconverter',
     'yocto-vars',
-    'wks-lexer'
+    'wks-lexer',
+    'pydevshell-lexer'
 ]
 
 # current_version = "dev"
