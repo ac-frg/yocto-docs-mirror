@@ -845,13 +845,8 @@ system and gives an overview of their function and contents.
          to list all configured layers along with their priorities.
 
    :term:`BBFILES`
-      A space-separated list of recipe files BitBake uses to build
-      software.
-
-      When specifying recipe files, you can pattern match using Python's
-      `glob <https://docs.python.org/3/library/glob.html>`__ syntax.
-      For details on the syntax, see the documentation by following the
-      previous link.
+      A space-separated list of patterns BitBake uses to locate :term:`recipes
+      <Recipe>` and :term:`append files`.
 
    :term:`BBFILES_DYNAMIC`
       Activates content when identified layers are present. This mechanism
