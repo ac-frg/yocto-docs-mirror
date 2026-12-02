@@ -91,8 +91,8 @@ command::
 .. note::
 
    The ``meta-custom`` prefix in the above command depends on the name of your
-   layer. This name is defined by the :term:`BBFILE_COLLECTIONS` variable in
-   the ``conf/layer.conf`` file of your layer.
+   layer. This name is defined by the :term:`LAYERNAME` variable in
+   the :ref:`structure-conf-layer.conf` file of your layer.
 
 Standard Configuration fragments can be organized in a more complex way. For
 example, it's possible to create sub-directories to organize your fragments::
