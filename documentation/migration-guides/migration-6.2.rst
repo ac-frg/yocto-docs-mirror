@@ -122,6 +122,64 @@ to do to update your configuration file accordingly.
 
    Otherwise, a recipe can set the :term:`DEFAULT_PREFERENCE` variable.
 
+   See :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And
+   Priorities` for more information on how the new priorities work.
+
+New layer names
+---------------
+
+The following layers have had their layer name (:term:`LAYERNAME`) changed:
+
+.. list-table::
+   :widths: 30 35 35
+   :header-rows: 1
+
+   * - Layer
+     - Previous name
+     - New name
+   * - :oe_git:`openembedded-core </openembedded-core>`
+     - ``core``
+     - ``oe-core``
+   * - :yocto_git:`meta-poky </meta-yocto/tree/meta-poky>`
+     - ``yocto``
+     - ``meta-yocto-poky``
+   * - :yocto_git:`meta-yocto-bsp </meta-yocto/tree/meta-yocto-bsp>`
+     - ``yoctobsp``
+     - ``meta-yocto-bsp``
+   * - :oe_git:`meta-oe </meta-openembedded/tree/meta-oe>`
+     - ``openembedded-layer``
+     - ``meta-oe``
+   * - :oe_git:`meta-filesystems </meta-openembedded/tree/meta-filesystems>`
+     - ``filesystems-layer``
+     - ``meta-oe-filesystems``
+   * - :oe_git:`meta-gnome </meta-openembedded/tree/meta-gnome>`
+     - ``gnome-layer``
+     - ``meta-oe-gnome``
+   * - :oe_git:`meta-initramfs </meta-openembedded/tree/meta-initramfs>`
+     - ``meta-initramfs``
+     - ``meta-oe-initramfs``
+   * - :oe_git:`meta-multimedia </meta-openembedded/tree/meta-multimedia>`
+     - ``multimedia-layer``
+     - ``meta-oe-multimedia``
+   * - :oe_git:`meta-networking </meta-openembedded/tree/meta-networking>`
+     - ``networking-layer``
+     - ``meta-oe-networking``
+   * - :oe_git:`meta-perl </meta-openembedded/tree/meta-perl>`
+     - ``perl-layer``
+     - ``meta-oe-perl``
+   * - :oe_git:`meta-python </meta-openembedded/tree/meta-python>`
+     - ``meta-python``
+     - ``meta-oe-python``
+   * - :oe_git:`meta-webserver </meta-openembedded/tree/meta-webserver>`
+     - ``webserver``
+     - ``meta-oe-webserver``
+   * - :oe_git:`meta-xfce </meta-openembedded/tree/meta-xfce>`
+     - ``xfce-layer``
+     - ``meta-oe-xfce``
+
+These layers are usually used in :term:`LAYERDEPENDS` definitions or when
+selecting :term:`configuration fragments <Configuration Fragment>`.
+
 Removed recipes
 ---------------
 
