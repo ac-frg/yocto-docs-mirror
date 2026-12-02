@@ -95,11 +95,9 @@ layer and from it build an image. Here is an example::
 
 .. note::
 
-   Ordering and :term:`BBFILE_PRIORITY` for the layers listed in :term:`BBLAYERS`
-   matter. For example, if multiple layers define a machine configuration, the
-   OpenEmbedded build system uses the last layer searched given similar layer
-   priorities. The build system works from the top-down through the layers
-   listed in :term:`BBLAYERS`.
+   Multiple layers may provide the same machine :term:`configuration file`. See
+   the :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And
+   Priorities` section for more information on how one is selected.
 
 Some BSPs require or depend on additional layers beyond the BSP's root
 layer in order to be functional. In this case, you need to specify these
@@ -526,46 +524,10 @@ You can find this file in the BSP Layer at::
 
    meta-bsp_root_name/conf/layer.conf
 
-The ``conf/layer.conf`` file identifies the file structure as a layer,
+The :ref:`structure-conf-layer.conf` file identifies the file structure as a layer,
 identifies the contents of the layer, and contains information about how
-the build system should use it. Generally, a standard boilerplate file
-such as the following works. In the following example, you would replace
-"bsp" with the actual name of the BSP (i.e. "bsp_root_name" from the example
-template). ::
-
-   # We have a conf and classes directory, add to BBPATH
-   BBPATH .= ":${LAYERDIR}"
-
-   # We have a recipes directory containing .bb and .bbappend files, add to BBFILES
-   BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
-               ${LAYERDIR}/recipes-*/*/*.bbappend"
-
-   BBFILE_COLLECTIONS += "bsp"
-   BBFILE_PATTERN_bsp = "^${LAYERDIR}/"
-   BBFILE_PRIORITY_bsp = "6"
-   LAYERDEPENDS_bsp = "intel"
-
-To illustrate the string substitutions, here are the corresponding
-statements from the Raspberry Pi ``conf/layer.conf`` file::
-
-   # We have a conf and classes directory, append to BBPATH
-   BBPATH .= ":${LAYERDIR}"
-
-   # We have a recipes directory containing .bb and .bbappend files, add to BBFILES
-   BBFILES += "${LAYERDIR}/recipes*/*/*.bb \
-               ${LAYERDIR}/recipes*/*/*.bbappend"
-
-   BBFILE_COLLECTIONS += "raspberrypi"
-   BBFILE_PATTERN_raspberrypi := "^${LAYERDIR}/"
-   BBFILE_PRIORITY_raspberrypi = "9"
-
-   # Additional license directories.
-   LICENSE_PATH += "${LAYERDIR}/files/custom-licenses"
-   # ... and so on for the rest of the file ...
-
-This file simply makes :term:`BitBake` aware of the recipes and configuration
-directories. The file must exist so that the OpenEmbedded build system can
-recognize the BSP.
+the build system should use it. See the :doc:`/ref-manual/layers` section for
+more information.
 
 Hardware Configuration Options
 ------------------------------
@@ -1156,16 +1118,6 @@ Use these steps to create a BSP layer:
    ":ref:`dev-manual/layers:Creating Your Own Layer`"
    section in the Yocto Project Development Tasks Manual.
 
--  *Create a Layer Configuration File:* Every layer needs a layer
-   configuration file. This configuration file establishes locations for
-   the layer's recipes, priorities for the layer, and so forth. You can
-   find examples of ``layer.conf`` files in the Yocto Project
-   :yocto_git:`Source Repositories <>`. To get examples of what you need
-   in your configuration file, locate a layer (e.g. "meta-ti") and
-   examine the
-   :yocto_git:`layer.conf </meta-ti/tree/meta-ti-bsp/conf/layer.conf>`
-   file.
-
 -  *Create a Machine Configuration File:* Create a
    ``conf/machine/bsp_root_name.conf`` file. See
    :yocto_git:`meta-yocto-bsp/conf/machine </meta-yocto/tree/meta-yocto-bsp/conf/machine>`
@@ -1188,34 +1140,6 @@ The remainder of this section provides a description of the Yocto
 Project reference BSP for Beaglebone, which resides in the
 :yocto_git:`meta-yocto-bsp </meta-yocto/tree/meta-yocto-bsp>`
 layer.
-
-BSP Layer Configuration Example
--------------------------------
-
-The layer's ``conf`` directory contains the ``layer.conf`` configuration
-file. In this example, the ``conf/layer.conf`` file is the following::
-
-   # We have a conf and classes directory, add to BBPATH
-   BBPATH .= ":${LAYERDIR}"
-
-   # We have a recipes directory containing .bb and .bbappend files, add to BBFILES
-   BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
-               ${LAYERDIR}/recipes-*/*/*.bbappend"
-
-   BBFILE_COLLECTIONS += "yoctobsp"
-   BBFILE_PATTERN_yoctobsp = "^${LAYERDIR}/"
-   BBFILE_PRIORITY_yoctobsp = "5"
-   LAYERVERSION_yoctobsp = "4"
-   LAYERSERIES_COMPAT_yoctobsp = "&DISTRO_NAME_NO_CAP;"
-
-The variables used in this file configure the layer. A good way to learn about layer
-configuration files is to examine various files for BSP from the
-:yocto_git:`Source Repositories <>`.
-
-For a detailed description of this particular layer configuration file,
-see ":ref:`step 3 <dev-manual/layers:creating your own layer>`"
-in the discussion that describes how to create layers in the Yocto
-Project Development Tasks Manual.
 
 BSP Machine Configuration Example
 ---------------------------------
