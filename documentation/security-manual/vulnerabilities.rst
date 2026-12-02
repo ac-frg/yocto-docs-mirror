@@ -92,7 +92,7 @@ For example, the report for the ``glibc`` package looks like this (simplified):
      "package": [
        {
          "name": "glibc",
-         "layer": "core",
+         "layer": "oe-core",
          "version": "2.43+git",
          "products": [
            {
