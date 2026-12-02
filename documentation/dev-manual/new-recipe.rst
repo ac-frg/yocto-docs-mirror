@@ -166,20 +166,13 @@ name it appropriately. Locating it correctly ensures that the
 OpenEmbedded build system can find it when you use BitBake to process
 the recipe.
 
--  *Storing Your Recipe:* The OpenEmbedded build system locates your
-   recipe through the layer's ``conf/layer.conf`` file and the
-   :term:`BBFILES` variable. This
-   variable sets up a path from which the build system can locate
-   recipes. Here is the typical use::
-
-      BBFILES += "${LAYERDIR}/recipes-*/*/*.bb \
-                  ${LAYERDIR}/recipes-*/*/*.bbappend"
-
-   Consequently, you need to be sure you locate your new recipe inside
-   your layer such that it can be found.
+-  *Storing Your Recipe:* :term:`BitBake` locates your
+   recipe through the layer's :ref:`structure-conf-layer.conf` file and the
+   :term:`BBFILES` variable.
 
    You can find more information on how layers are structured in the
-   ":ref:`dev-manual/layers:understanding and creating layers`" section.
+   ":ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing
+   Recipes`" section.
 
 -  *Naming Your Recipe:* When you name your recipe, you need to follow
    this naming convention::
