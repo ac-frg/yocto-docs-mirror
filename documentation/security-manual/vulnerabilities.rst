@@ -33,11 +33,11 @@ Directory`:
 
 .. code-block:: console
 
-   $ bitbake-config-build enable-fragment core/yocto/sbom-cve-check
+   $ bitbake-config-build enable-fragment oe-core/yocto/sbom-cve-check
 
 Or add the following statement to a :term:`configuration file`::
 
-   OE_FRAGMENTS += "core/yocto/sbom-cve-check"
+   OE_FRAGMENTS += "oe-core/yocto/sbom-cve-check"
 
 This will enable the :ref:`ref-classes-sbom-cve-check` class and set the
 recommended settings to use it.
